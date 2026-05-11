@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>E7 Seller Toolkit — Uso Interno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#7B5CF5;--pl:#a78bfa;--pd:#5b3fd4;
+  --bg:#08070f;--s1:#0f0e1c;--s2:#161428;--s3:#1e1b36;
+  --t1:#f5f3ff;--t2:rgba(245,243,255,.55);--t3:rgba(245,243,255,.28);
+  --bd:rgba(123,92,245,.16);--bd2:rgba(123,92,245,.3);
+  --green:#22c55e;--red:#ef4444;--amber:#f59e0b;
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--t1);font-family:'Outfit',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(123,92,245,.25)}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--pd)}
+
+/* TOPBAR */
+.topbar{background:var(--p);padding:.4rem 1.5rem;text-align:center;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.topbar span{opacity:.65}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:900;background:rgba(8,7,15,.93);backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px;gap:1rem}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.06em;color:var(--t1);display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.nav-logo-dot{width:6px;height:6px;background:var(--p);border-radius:50%;box-shadow:0 0 8px var(--p)}
+.nav-tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.ntab{background:none;border:none;border-bottom:2px solid transparent;padding:.5rem 1.1rem;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;color:var(--t3);cursor:pointer;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:all .2s;margin-bottom:-1px;flex-shrink:0}
+.ntab:hover{color:var(--t1)}
+.ntab.on{color:var(--p);border-bottom-color:var(--p)}
+.nav-wa{background:var(--green);color:#fff;border:none;padding:.4rem 1rem;font-family:'Outfit',sans-serif;font-weight:700;font-size:.7rem;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .2s;text-decoration:none;display:inline-block}
+.nav-wa:hover{background:#16a34a;transform:translateY(-1px)}
+
+/* PAGES */
+.page{display:none;animation:fadeIn .3s ease both}
+.page.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* COMMON */
+.wrap{max-width:1100px;margin:0 auto;padding:3rem 1.5rem}
+.eyebrow{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--p);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.eyebrow::before{content:'';width:16px;height:1.5px;background:var(--p);border-radius:1px;flex-shrink:0}
+.h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:.9;letter-spacing:.01em;margin-bottom:.7rem}
+.lead{font-size:.92rem;color:var(--t2);line-height:1.8;max-width:600px;margin-bottom:2rem}
+.divider{height:1px;background:var(--bd);margin:2rem 0}
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .75rem;border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.badge-p{background:rgba(123,92,245,.15);border:1px solid var(--bd2);color:var(--pl)}
+.badge-g{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);color:var(--green)}
+.badge-a{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:var(--amber)}
+.card{background:var(--s2);border:1px solid var(--bd);border-radius:16px;padding:1.8rem}
+
+/* ══ PRECIOS — PLAN CARDS ══ */
+.plans-section-label{font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.12em;color:var(--p);margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem;opacity:.85}
+.plans-section-label::after{content:'';flex:1;height:1px;background:var(--bd)}
+.plan-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.5rem}
+.plan-card{
+  background:var(--s2);border:1px solid var(--bd);border-radius:20px;
+  padding:2rem 1.8rem;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+  display:flex;flex-direction:column;
+}
+.plan-card:hover{border-color:var(--bd2);transform:translateY(-4px)}
+.plan-card.featured{border-color:var(--p);background:linear-gradient(150deg,var(--s3) 0%,var(--s2) 100%)}
+.plan-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--p),var(--pl),transparent)}
+.plan-card-badge{position:absolute;top:1.2rem;right:1.2rem;background:var(--p);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:999px}
+.plan-card-eyebrow{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--p);margin-bottom:.5rem;opacity:.8}
+.plan-card-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;letter-spacing:.02em;margin-bottom:.3rem}
+.plan-card-sub{font-size:.78rem;color:var(--t3);margin-bottom:1.5rem;line-height:1.4}
+.plan-card-price{margin-bottom:1.5rem}
+.plan-card-price .currency{font-size:.85rem;font-weight:700;color:var(--t2);vertical-align:top;margin-top:.4rem;display:inline-block}
+.plan-card-price .amount{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:var(--p);line-height:1;letter-spacing:.01em}
+.plan-card-price .period{font-size:.75rem;color:var(--t3);display:block;margin-top:.2rem}
+.plan-card-divider{height:1px;background:var(--bd);margin:1rem 0}
+.plan-card-features{list-style:none;flex:1}
+.plan-card-features li{display:flex;align-items:flex-start;gap:.6rem;padding:.45rem 0;font-size:.8rem;color:var(--t2);line-height:1.4;border-bottom:1px solid rgba(123,92,245,.06)}
+.plan-card-features li:last-child{border-bottom:none}
+.plan-card-features li::before{content:'✓';color:var(--p);flex-shrink:0;font-size:.72rem;margin-top:.1rem;font-weight:700}
+.plan-card-cta{
+  width:100%;background:rgba(123,92,245,.12);border:1px solid var(--bd2);color:var(--pl);
+  padding:.7rem;font-family:'Outfit',sans-serif;font-weight:700;font-size:.8rem;
+  border-radius:999px;cursor:pointer;transition:all .2s;margin-top:1.5rem;letter-spacing:.03em;
+}
+.plan-card.featured .plan-card-cta{background:var(--p);color:#fff;border-color:var(--p)}
+.plan-card-cta:hover{background:var(--p);color:#fff;border-color:var(--p)}
+
+/* price table */
+.price-table{width:100%;border-collapse:collapse;margin-bottom:2rem}
+.price-table th{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);padding:.75rem 1rem;text-align:left;border-bottom:2px solid var(--bd)}
+.price-table th:last-child{text-align:right}
+.price-table td{padding:.75rem 1rem;font-size:.83rem;color:var(--t2);border-bottom:1px solid rgba(123,92,245,.06);vertical-align:middle}
+.price-table td:first-child{color:var(--t1);font-weight:500}
+.price-table td:last-child{text-align:right;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--p);letter-spacing:.03em;white-space:nowrap}
+.price-table tr:hover td{background:rgba(123,92,245,.04)}
+.price-note{font-size:.68rem;color:var(--t3);font-weight:300;display:block;margin-top:.12rem}
+.price-tag-sm{display:inline-flex;padding:.15rem .55rem;border-radius:999px;font-size:.58rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-left:.4rem;background:rgba(123,92,245,.18);color:var(--pl)}
+.price-tag-rec{background:rgba(34,197,94,.15);color:var(--green)}
+/* comm */
+.comm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.comm-card{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:1.5rem;text-align:center}
+.comm-pct{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--p);line-height:1;margin-bottom:.2rem}
+.comm-label{font-size:.75rem;color:var(--t2);font-weight:600;margin-bottom:.2rem}
+.comm-ex{font-size:.7rem;color:var(--t3);line-height:1.5}
+.note-box{background:rgba(123,92,245,.07);border:1px solid var(--bd2);border-radius:12px;padding:1.2rem 1.5rem;font-size:.83rem;color:var(--t2);line-height:1.72;margin-bottom:1.5rem}
+.note-box strong{color:var(--t1);font-weight:600}
+
+/* ══ GUIÓN ══ */
+.script-flow{display:flex;flex-direction:column;gap:1rem}
+.script-step{border:1px solid var(--bd);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.script-step.open,.script-step:hover{border-color:var(--bd2)}
+.ssh{display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;cursor:pointer;background:var(--s2);transition:background .2s;justify-content:space-between}
+.ssh:hover,.script-step.open .ssh{background:var(--s3)}
+.script-step.open .ssh{border-bottom:1px solid var(--bd)}
+.ssh-l{display:flex;align-items:center;gap:1rem}
+.snum{width:36px;height:36px;border-radius:50%;background:rgba(123,92,245,.15);border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--p);flex-shrink:0}
+.slabel{font-size:.9rem;font-weight:700;letter-spacing:-.01em}
+.ssub{font-size:.72rem;color:var(--t3)}
+.stime{font-size:.68rem;color:var(--p);font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.sico{font-size:.9rem;color:var(--p);transition:transform .3s;flex-shrink:0}
+.script-step.open .sico{transform:rotate(45deg)}
+.sbody{display:none;padding:1.5rem}
+.script-step.open .sbody{display:block}
+.say{background:rgba(123,92,245,.07);border-left:3px solid var(--p);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin-bottom:1rem;font-size:.86rem;color:var(--t1);line-height:1.75;font-style:italic}
+.say strong{color:var(--pl);font-style:normal;font-weight:700}
+.tips{list-style:none}
+.tips li{display:flex;gap:.6rem;padding:.5rem 0;font-size:.82rem;color:var(--t2);line-height:1.4;border-bottom:1px solid rgba(123,92,245,.06)}
+.tips li:last-child{border-bottom:none}
+.tips li::before{content:'›';color:var(--p);font-weight:700;flex-shrink:0}
+.tips li.good::before{content:'✓';color:var(--green)}
+.tips li.warn::before{content:'⚠';color:var(--amber);font-size:.7rem;margin-top:.1rem}
+.tips li.bad::before{content:'✗';color:var(--red)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.qcard{background:var(--s3);border:1px solid var(--bd);border-radius:10px;padding:.9rem 1.1rem}
+.qq{font-size:.78rem;font-weight:700;color:var(--amber);margin-bottom:.35rem}
+.qa{font-size:.78rem;color:var(--t2);line-height:1.55;font-style:italic}
+
+/* ══ CALCULADORA ══ */
+.calc-layout{display:grid;grid-template-columns:1fr 400px;gap:2rem;align-items:start}
+.calc-panel{background:var(--s2);border:1px solid var(--bd);border-radius:18px;padding:2rem;position:sticky;top:72px}
+.calc-big{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--p);line-height:1;letter-spacing:.02em}
+.calc-lbl{font-size:.62rem;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.cdivider{height:1px;background:var(--bd);margin:1rem 0}
+.crow{display:flex;justify-content:space-between;align-items:baseline;padding:.45rem 0}
+.crow-l{font-size:.78rem;color:var(--t2)}
+.crow-v{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.03em}
+.crow-v.g{color:var(--green)}.crow-v.a{color:var(--amber)}.crow-v.p{color:var(--p)}
+.cgroup{margin-bottom:1.4rem}
+.clabel{font-size:.72rem;font-weight:600;color:var(--t2);letter-spacing:.05em;margin-bottom:.45rem;display:block}
+.clabel span{color:var(--p);font-weight:700}
+.cselect,.cinput{width:100%;background:var(--s3);border:1px solid var(--bd);border-radius:10px;color:var(--t1);font-family:'Outfit',sans-serif;font-size:.86rem;padding:.65rem 1rem;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.cselect:focus,.cinput:focus{border-color:var(--p)}
+.cselect option{background:var(--s3)}
+.slider-wrap{display:flex;align-items:center;gap:1rem}
+.cslider{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:rgba(123,92,245,.2);outline:none}
+.cslider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--p);cursor:pointer;box-shadow:0 0 10px rgba(123,92,245,.4)}
+.cslider-val{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--p);min-width:80px;text-align:right;letter-spacing:.02em}
+.addon-btn{display:flex;align-items:center;gap:.8rem;background:rgba(123,92,245,.08);border:1px solid var(--bd2);border-radius:10px;padding:.6rem 1rem;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.78rem;color:var(--pl);font-weight:600;transition:all .2s;width:100%;margin-bottom:.5rem;text-align:left}
+.addon-btn:hover,.addon-btn.on{background:rgba(123,92,245,.18);border-color:var(--p);color:var(--t1)}
+.addon-btn .ap{margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:.95rem;color:var(--p);letter-spacing:.02em;flex-shrink:0}
+.breakdown{list-style:none;margin-top:.5rem}
+.breakdown li{display:flex;justify-content:space-between;font-size:.78rem;padding:.42rem 0;border-bottom:1px solid rgba(123,92,245,.06)}
+.breakdown li:last-child{border-bottom:none}
+.breakdown li span:first-child{color:var(--t2)}
+.breakdown li span:last-child{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.02em}
+.breakdown .tot{border-top:1px solid var(--bd2);padding-top:.6rem;margin-top:.2rem}
+.breakdown .tot span:first-child{color:var(--t1);font-weight:700}
+.breakdown .tot span:last-child{color:var(--p);font-size:1rem}
+.calc-cta-main{width:100%;background:var(--p);color:#fff;border:none;padding:.85rem;font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;border-radius:999px;cursor:pointer;margin-top:1.2rem;transition:all .25s;letter-spacing:.03em}
+.calc-cta-main:hover{background:var(--pl);box-shadow:0 8px 24px rgba(123,92,245,.4)}
+.calc-cta-sec{width:100%;background:none;color:var(--t3);border:1px solid var(--bd);padding:.65rem;font-family:'Outfit',sans-serif;font-weight:500;font-size:.78rem;border-radius:999px;cursor:pointer;margin-top:.6rem;transition:all .2s}
+.calc-cta-sec:hover{border-color:var(--p);color:var(--p)}
+
+/* ══ NOTAS DEL CLIENTE (para PDF) ══ */
+.notes-layout{display:grid;grid-template-columns:1fr 380px;gap:2rem;align-items:start}
+.notes-form{background:var(--s2);border:1px solid var(--bd);border-radius:18px;padding:2rem}
+.ngroup{margin-bottom:1.2rem}
+.nlabel{font-size:.72rem;font-weight:700;color:var(--p);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.45rem;display:block;opacity:.85}
+.ninput,.ntextarea,.nselect{
+  width:100%;background:var(--s3);border:1px solid var(--bd);border-radius:10px;
+  color:var(--t1);font-family:'Outfit',sans-serif;font-size:.85rem;
+  padding:.65rem 1rem;outline:none;transition:border-color .2s;
+}
+.ninput:focus,.ntextarea:focus,.nselect:focus{border-color:var(--p)}
+.ntextarea{min-height:90px;resize:vertical;-webkit-appearance:none}
+.nselect{-webkit-appearance:none}
+.nselect option{background:var(--s3)}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.notes-preview{background:var(--s2);border:1px solid var(--bd);border-radius:18px;padding:2rem;position:sticky;top:72px}
+.preview-title{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.1em;color:var(--p);margin-bottom:1rem;opacity:.8}
+.preview-field{margin-bottom:.8rem}
+.preview-field-label{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:.15rem}
+.preview-field-val{font-size:.83rem;color:var(--t1);line-height:1.5;min-height:1.2rem}
+.pdf-btn{
+  width:100%;background:var(--p);color:#fff;border:none;
+  padding:.9rem;font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;
+  border-radius:999px;cursor:pointer;margin-top:1.5rem;transition:all .25s;letter-spacing:.03em;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.pdf-btn:hover{background:var(--pl);box-shadow:0 8px 24px rgba(123,92,245,.4)}
+.pdf-btn:disabled{opacity:.5;cursor:not-allowed}
+.pdf-btn-sec{width:100%;background:none;color:var(--t3);border:1px solid var(--bd);padding:.65rem;font-family:'Outfit',sans-serif;font-weight:500;font-size:.78rem;border-radius:999px;cursor:pointer;margin-top:.6rem;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.pdf-btn-sec:hover{border-color:var(--p);color:var(--p)}
+
+/* ══ OBJECIONES ══ */
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.obj-card{background:var(--s2);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .3s}
+.obj-card:hover,.obj-card.open{border-color:var(--p)}
+.obj-hd{display:flex;align-items:center;gap:.9rem;padding:1.1rem 1.3rem;justify-content:space-between}
+.obj-hd-l{display:flex;align-items:center;gap:.9rem}
+.obj-tag{padding:.2rem .65rem;border-radius:999px;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(245,158,11,.12);color:var(--amber);border:1px solid rgba(245,158,11,.25);white-space:nowrap}
+.obj-q{font-size:.85rem;font-weight:600}
+.obj-ico{color:var(--p);font-size:.88rem;transition:transform .3s;flex-shrink:0}
+.obj-card.open .obj-ico{transform:rotate(45deg)}
+.obj-body{display:none;padding:1.2rem 1.3rem;border-top:1px solid var(--bd)}
+.obj-card.open .obj-body{display:block}
+.obj-resp{background:rgba(123,92,245,.07);border-left:3px solid var(--p);border-radius:0 8px 8px 0;padding:.9rem 1.1rem;font-size:.83rem;color:var(--t1);line-height:1.75;font-style:italic;margin-bottom:.8rem}
+.obj-strat{font-size:.75rem;color:var(--t3);line-height:1.6}
+.obj-strat strong{color:var(--amber)}
+/* closers */
+.closer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.closer-c{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:1.5rem}
+.closer-n{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:rgba(123,92,245,.15);line-height:1;margin-bottom:.4rem}
+.closer-t{font-size:.9rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.01em}
+.closer-d{font-size:.78rem;color:var(--t2);line-height:1.65;margin-bottom:.8rem}
+.closer-p{background:rgba(123,92,245,.08);border-radius:8px;padding:.65rem .9rem;font-size:.78rem;color:var(--pl);font-style:italic;line-height:1.55}
+
+/* ══ MENSAJES ══ */
+.msg-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.msg-card{background:var(--s2);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .3s}
+.msg-card:hover,.msg-card.open{border-color:var(--p)}
+.msg-hd{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem}
+.msg-hd-l{display:flex;align-items:center;gap:.8rem}
+.msg-icon{width:34px;height:34px;border-radius:8px;background:rgba(123,92,245,.12);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.msg-title{font-size:.85rem;font-weight:700;letter-spacing:-.01em}
+.msg-sub{font-size:.7rem;color:var(--t3)}
+.msg-ico{color:var(--p);font-size:.88rem;transition:transform .3s;flex-shrink:0}
+.msg-card.open .msg-ico{transform:rotate(45deg)}
+.msg-body{display:none;padding:1.2rem 1.3rem;border-top:1px solid var(--bd)}
+.msg-card.open .msg-body{display:block}
+.msg-text{background:var(--s3);border:1px solid var(--bd);border-radius:10px;padding:1.1rem;font-size:.79rem;color:var(--t1);line-height:1.78;margin-bottom:.8rem;white-space:pre-wrap;font-family:'Outfit',sans-serif}
+.copy-btn{background:rgba(123,92,245,.12);border:1px solid var(--bd2);color:var(--pl);padding:.42rem 1rem;border-radius:999px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;letter-spacing:.05em}
+.copy-btn:hover{background:rgba(123,92,245,.22);border-color:var(--p)}
+.copy-btn.done{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:var(--green)}
+
+/* ══ CHECKLIST ══ */
+.kpi-dash{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.kpi-box{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:1.5rem;text-align:center}
+.kpi-val{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--p);line-height:1;margin-bottom:.2rem}
+.kpi-lbl{font-size:.65rem;color:var(--t3);letter-spacing:.07em;text-transform:uppercase;line-height:1.4}
+.kpi-inp{width:80px;background:var(--s3);border:1px solid var(--bd);border-radius:6px;color:var(--p);font-family:'Bebas Neue',sans-serif;font-size:1rem;padding:.3rem .5rem;text-align:center;outline:none;margin-top:.5rem}
+.kpi-inp:focus{border-color:var(--p)}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.clgroup{background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:1.5rem}
+.clgroup-title{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p);margin-bottom:1rem;opacity:.85}
+.cli{display:flex;align-items:flex-start;gap:.8rem;padding:.55rem 0;border-bottom:1px solid rgba(123,92,245,.06);cursor:pointer;border-radius:6px;transition:background .15s}
+.cli:last-child{border-bottom:none}
+.cli:hover{background:rgba(123,92,245,.04)}
+.cli-box{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--bd2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:.1rem}
+.cli.done .cli-box{background:var(--p);border-color:var(--p)}
+.cli.done .cli-box::after{content:'✓';font-size:.65rem;color:#fff;font-weight:700}
+.cli-text{font-size:.8rem;color:var(--t2);line-height:1.4}
+.cli.done .cli-text{color:var(--t3);text-decoration:line-through}
+
+@media(max-width:1024px){
+  .calc-layout,.notes-layout{grid-template-columns:1fr}
+  .calc-panel,.notes-preview{position:static}
+  .plan-cards{grid-template-columns:1fr}
+  .comm-grid{grid-template-columns:1fr}
+  .closer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .obj-grid,.msg-grid,.cl-grid,.qgrid,.ngrid{grid-template-columns:1fr}
+  .kpi-dash{grid-template-columns:repeat(2,1fr)}
+  .closer-grid{grid-template-columns:1fr}
+  .wrap{padding:2rem 1rem}
+  .ntab{font-size:.65rem;padding:.5rem .8rem}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>🔒 USO INTERNO E7 —</span> Seller & Closer Toolkit · No compartir con clientes</div>
+
+<nav>
+  <div class="nav-logo"><span class="nav-logo-dot"></span>E7 SELLER KIT</div>
+  <div class="nav-tabs">
+    <button class="ntab on" onclick="showPage('precios',this)">💰 Precios</button>
+    <button class="ntab" onclick="showPage('guion',this)">🎯 Guión</button>
+    <button class="ntab" onclick="showPage('calc',this)">🧮 Calculadora</button>
+    <button class="ntab" onclick="showPage('propuesta',this)">📄 Propuesta PDF</button>
+    <button class="ntab" onclick="showPage('objeciones',this)">🛡 Objeciones</button>
+    <button class="ntab" onclick="showPage('mensajes',this)">💬 Mensajes</button>
+    <button class="ntab" onclick="showPage('checklist',this)">✅ Checklist</button>
+  </div>
+  <a class="nav-wa" href="https://wa.me/18299271515" target="_blank" rel="noopener">WA ↗</a>
+</nav>
+
+<!-- ════════════ PRECIOS ════════════ -->
+<div class="page on" id="pg-precios">
+<div class="wrap">
+  <div class="eyebrow">Lista de precios interna</div>
+  <div class="h2">LO QUE<br>VENDEMOS<br><span style="color:var(--p)">& CUÁNTO.</span></div>
+  <p class="lead">Precios en RD$ (pesos dominicanos). No compartir esta hoja con clientes. Usar la calculadora para construir la propuesta.</p>
+
+  <div class="note-box" style="margin-bottom:2rem">
+    <strong>Regla de oro:</strong> Nunca des el precio antes de anclar el valor. Primero haz que el cliente calcule cuánto vale resolver su problema. Después, el precio es una fracción de eso.
+  </div>
+
+  <!-- SOCIAL MEDIA PLANS -->
+  <div class="plans-section-label">Social Media Intelligence System™ — Planes mensuales</div>
+  <div class="plan-cards">
+    <div class="plan-card">
+      <div class="plan-card-eyebrow">Plan 01 · Entrada</div>
+      <div class="plan-card-name">CORE<br>ACTIVATE</div>
+      <div class="plan-card-sub">De presencia digital a inteligencia estructurada</div>
+      <div class="plan-card-price">
+        <span class="currency">RD$</span><span class="amount">30,000</span>
+        <span class="period">+ ITBIS / mes</span>
+      </div>
+      <div class="plan-card-divider"></div>
+      <ul class="plan-card-features">
+        <li>AI Brand Scan™ — diagnóstico con IA</li>
+        <li>AI Content Blueprint™ — arquitectura estratégica</li>
+        <li>12 piezas de contenido mensual</li>
+        <li>2 reels estratégicos</li>
+        <li>1 sesión fotográfica mensual</li>
+        <li>AI Performance Report™ mensual</li>
+        <li>AI Copy Optimization™ continuo</li>
+        <li>Publicidad incluida (presupuesto básico)</li>
+        <li>Community Manager operativo</li>
+        <li>Revisión estratégica semestral</li>
+      </ul>
+      <button class="plan-card-cta" onclick="window.open('https://wa.me/18299271515?text=Propuesta%20Core%20Activate','_blank')">Cotizar este plan ↗</button>
+    </div>
+
+    <div class="plan-card featured">
+      <div class="plan-card-badge">⭐ Más vendido</div>
+      <div class="plan-card-eyebrow">Plan 02 · Crecimiento</div>
+      <div class="plan-card-name">GROWTH<br>OPTIMIZE</div>
+      <div class="plan-card-sub">De visibilidad a crecimiento basado en data</div>
+      <div class="plan-card-price">
+        <span class="currency">RD$</span><span class="amount">55,000</span>
+        <span class="period">+ ITBIS / mes</span>
+      </div>
+      <div class="plan-card-divider"></div>
+      <ul class="plan-card-features">
+        <li>Todo lo de Core +</li>
+        <li>AI Growth Strategy™ basada en data</li>
+        <li>Smart Inbox AI™ — automatización de mensajes</li>
+        <li>18 piezas mensuales optimizadas con IA</li>
+        <li>4 reels de conversión mensuales</li>
+        <li>1 video profesional mensual</li>
+        <li>AI Insights Report™ con recomendaciones</li>
+        <li>Consultoría estratégica mensual (1 sesión)</li>
+        <li>Publicidad digital ampliada incluida</li>
+        <li>Community Manager senior operativo</li>
+      </ul>
+      <button class="plan-card-cta" onclick="window.open('https://wa.me/18299271515?text=Propuesta%20Growth%20Optimize','_blank')">Cotizar este plan ↗</button>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-card-eyebrow">Plan 03 · Dominio</div>
+      <div class="plan-card-name">DOMINATE<br>SCALE</div>
+      <div class="plan-card-sub">De crecimiento a dominio del mercado</div>
+      <div class="plan-card-price">
+        <span class="currency">RD$</span><span class="amount">85,000</span>
+        <span class="period">+ ITBIS / mes</span>
+      </div>
+      <div class="plan-card-divider"></div>
+      <ul class="plan-card-features">
+        <li>Todo lo de Growth +</li>
+        <li>AI Market Domination Strategy™</li>
+        <li>AI Conversational System™ avanzado</li>
+        <li>24 piezas mensuales con IA avanzada</li>
+        <li>6–8 reels de alto impacto</li>
+        <li>2 videos profesionales mensuales</li>
+        <li>Motion Graphics + AI Video (60s)</li>
+        <li>Gestión completa de campañas Ads</li>
+        <li>Sesión fotográfica mensual premium</li>
+        <li>Revisión estratégica mensual</li>
+      </ul>
+      <button class="plan-card-cta" onclick="window.open('https://wa.me/18299271515?text=Propuesta%20Dominate%20Scale','_blank')">Cotizar este plan ↗</button>
+    </div>
+  </div>
+
+  <!-- CRM -->
+  <div class="plans-section-label">E7 Conversión Pro — CRM & Automatización</div>
+  <table class="price-table">
+    <thead><tr><th>Plan</th><th>Descripción</th><th>RD$</th></tr></thead>
+    <tbody>
+      <tr><td>Básico<span class="price-note">CRM · WhatsApp 1 step · Formularios · Hasta 2 proyectos</span></td><td><span class="badge badge-p">Setup + mensual</span></td><td>15,000 setup + 3,000/mes</td></tr>
+      <tr><td>Profesional <span class="price-tag-sm price-tag-rec">Recomendado</span><span class="price-note">Todo básico + WhatsApp 5 steps · Seguimiento auto · Hasta 4 proyectos</span></td><td><span class="badge badge-g">Setup + mensual</span></td><td>21,000 setup + 3,600/mes</td></tr>
+      <tr><td>Enterprise<span class="price-note">WhatsApp ilimitado · Automatizaciones custom · Proyectos ilimitados</span></td><td><span class="badge badge-a">Setup + mensual</span></td><td>30,000 setup + 4,500/mes</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ADS -->
+  <div class="plans-section-label">Campañas Publicitarias</div>
+  <table class="price-table">
+    <thead><tr><th>Servicio</th><th>Notas</th><th>RD$</th></tr></thead>
+    <tbody>
+      <tr><td>Gestión Meta Ads<span class="price-note">Creación, copy, audiencias, optimización y reportes semanales</span></td><td><span class="badge badge-p">Mensual</span> + pauta aparte</td><td>18,000/mes</td></tr>
+      <tr><td>Multi-proyecto (hasta 4)<span class="price-note">Bajo el mismo Meta Business Manager</span></td><td><span class="badge badge-g">Mensual</span></td><td>18,000/mes</td></tr>
+      <tr><td>Pauta publicitaria recomendada<span class="price-note">Presupuesto Meta/Google — va aparte del fee de gestión</span></td><td>Mínimo mensual</td><td>RD$15,000+/mes</td></tr>
+    </tbody>
+  </table>
+
+  <!-- PRODUCCIÓN -->
+  <div class="plans-section-label">Producción de Contenido — Servicios independientes</div>
+  <table class="price-table">
+    <thead><tr><th>Servicio</th><th>Incluye</th><th>RD$</th></tr></thead>
+    <tbody>
+      <tr><td>Sesión fotográfica<span class="price-note">Dirección creativa · 20 fotos editadas · formatos feed y stories</span></td><td>Por sesión</td><td>9,000</td></tr>
+      <tr><td>Paquete Reels (4 reels)<span class="price-note">15–30 seg · slow motion · música · subtítulos · edición completa</span></td><td>Por paquete</td><td>12,000</td></tr>
+      <tr><td>Video profesional<span class="price-note">Hasta 2 min · edición · entregado en 5 días hábiles</span></td><td>Por video</td><td>15,000</td></tr>
+      <tr><td>Sesión de lanzamiento/pre-apertura<span class="price-note">Espacio · producto insignia · video teaser</span></td><td>Por evento</td><td>9,000</td></tr>
+    </tbody>
+  </table>
+
+  <!-- BRANDING & WEB -->
+  <div class="plans-section-label">Branding, Web & Estrategia</div>
+  <table class="price-table">
+    <thead><tr><th>Servicio</th><th>Descripción</th><th>RD$</th></tr></thead>
+    <tbody>
+      <tr><td>Identidad visual completa<span class="price-note">Logo · paleta · tipografía · manual de marca · kit corporativo</span></td><td>Proyecto único</td><td>Desde 45,000</td></tr>
+      <tr><td>Landing page de conversión<span class="price-note">UX/UI · mobile · Core Web Vitals · CRM integrado</span></td><td>Proyecto único</td><td>Desde 24,000</td></tr>
+      <tr><td>Sitio web completo<span class="price-note">Hasta 6 páginas · SEO · CMS · integraciones · diseño premium</span></td><td>Proyecto único</td><td>Desde 75,000</td></tr>
+      <tr><td>Consultoría estratégica<span class="price-note">Sesión 90 min · diagnóstico + plan de acción documentado</span></td><td>Por sesión</td><td>6,000</td></tr>
+    </tbody>
+  </table>
+
+  <!-- COMISIONES -->
+  <div class="plans-section-label" style="margin-top:2.5rem">Tu comisión como Seller / Closer</div>
+  <div class="comm-grid">
+    <div class="comm-card">
+      <div class="comm-pct">10%</div>
+      <div class="comm-label">Planes mensuales</div>
+      <div class="comm-ex">Growth RD$55,000 → tú ganas RD$5,500/mes mientras el cliente esté activo</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-pct">8%</div>
+      <div class="comm-label">Proyectos únicos</div>
+      <div class="comm-ex">Web RD$75,000 → tú ganas RD$6,000 al cierre del proyecto</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-pct">5%</div>
+      <div class="comm-label">Referidos</div>
+      <div class="comm-ex">Si refieres un lead que cierra otro closer → 5% del primer mes</div>
+    </div>
+  </div>
+  <div class="note-box">
+    <strong>Regla de retención:</strong> Un cliente en Growth Optimize durante 12 meses = <strong style="color:var(--green)">RD$66,000 para ti</strong> de una sola cuenta. Cierra bien y retén mejor.
+  </div>
+</div>
+</div>
+
+<!-- ════════════ GUIÓN ════════════ -->
+<div class="page" id="pg-guion">
+<div class="wrap">
+  <div class="eyebrow">Guión de ventas</div>
+  <div class="h2">EL CAMINO<br>AL <span style="color:var(--p)">CIERRE.</span></div>
+  <p class="lead">Sigue este flujo en cada llamada o reunión. Cada etapa tiene su propósito — no saltees pasos. El cliente cierra cuando siente que fue entendido, no cuando lo presionaron.</p>
+  <div class="script-flow">
+
+    <div class="script-step open" onclick="toggleStep(this)">
+      <div class="ssh"><div class="ssh-l"><div class="snum">1</div><div><div class="slabel">Apertura y conexión</div><div class="ssub">Bajar la guardia en los primeros 60 segundos</div></div></div><div style="display:flex;align-items:center;gap:.8rem"><span class="stime">⏱ 2–3 min</span><span class="sico">+</span></div></div>
+      <div class="sbody">
+        <div class="say">"Hola <strong>[nombre]</strong>, soy [tu nombre] del equipo de E7. Gracias por el tiempo. <strong>Esta conversación no es para venderte nada todavía.</strong> Mi objetivo es entender qué está pasando en tu negocio y ver si podemos ayudarte de verdad. ¿Te parece bien si te hago unas preguntas primero?"</div>
+        <ul class="tips">
+          <li class="good">Llama siempre por el nombre. Nunca "señor" ni "estimado".</li>
+          <li class="good">Declara que no vas a vender todavía — esto baja la guardia al instante.</li>
+          <li class="good">Pide permiso para preguntar. Quien pregunta controla la conversación.</li>
+          <li class="warn">Nunca empieces hablando de tus servicios. Habla de ellos primero.</li>
+          <li class="bad">No menciones precios en la apertura aunque los pidan. Di: "Déjame entender qué necesitas para que el número tenga sentido."</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="script-step" onclick="toggleStep(this)">
+      <div class="ssh"><div class="ssh-l"><div class="snum">2</div><div><div class="slabel">Diagnóstico del dolor</div><div class="ssub">Descubrir el problema real, no el que dicen que tienen</div></div></div><div style="display:flex;align-items:center;gap:.8rem"><span class="stime">⏱ 5–8 min</span><span class="sico">+</span></div></div>
+      <div class="sbody">
+        <div class="say">"Cuéntame, ¿qué está pasando con tu presencia digital ahora mismo?"<br><br>[Escuchar — no interrumpir]<br><br>"<strong>¿Y eso cómo te está afectando?</strong> ¿Es un problema de cantidad o de calidad?"<br><br>"¿Cuánto tiempo llevas así? ¿Has probado algo que no funcionó?"<br><br>"<strong>Si pudiéramos resolver eso en 90 días, ¿qué cambiaría para tu negocio?</strong>"</div>
+        <ul class="tips">
+          <li class="good">La pregunta clave: "¿Cómo te está afectando?" — amplifica el dolor.</li>
+          <li class="good">Escucha el 80% del tiempo. Toma notas visibles.</li>
+          <li class="good">Repite lo que dijeron: "Si entiendo bien…" — se sienten escuchados.</li>
+          <li class="warn">No soluciones todavía. Solo diagnóstica y amplifica.</li>
+        </ul>
+        <div style="font-size:.72rem;font-weight:700;color:var(--p);letter-spacing:.08em;text-transform:uppercase;margin:.8rem 0 .5rem">Preguntas poderosas</div>
+        <div class="qgrid">
+          <div class="qcard"><div class="qq">¿Cuántos leads recibes al mes hoy?</div><div class="qa">Si no saben, no miden nada — ahí está el problema.</div></div>
+          <div class="qcard"><div class="qq">¿De dónde vienen la mayoría de tus clientes?</div><div class="qa">Si son referidos, no tienen un sistema escalable.</div></div>
+          <div class="qcard"><div class="qq">¿Cuánto te cuesta conseguir un cliente nuevo?</div><div class="qa">Si no saben el CAC, la oportunidad de hablar de sistema es ahí.</div></div>
+          <div class="qcard"><div class="qq">¿Qué pasaría si los referidos se detienen 3 meses?</div><div class="qa">Crea urgencia real. Nadie tiene un plan B hasta que se lo preguntas.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="script-step" onclick="toggleStep(this)">
+      <div class="ssh"><div class="ssh-l"><div class="snum">3</div><div><div class="slabel">Presentar la solución</div><div class="ssub">Conectar lo que dijeron con lo que hacemos</div></div></div><div style="display:flex;align-items:center;gap:.8rem"><span class="stime">⏱ 5–7 min</span><span class="sico">+</span></div></div>
+      <div class="sbody">
+        <div class="say">"Basado en lo que me estás diciendo — <strong>[repetir su problema exacto]</strong> — lo que haríamos es esto:"<br><br>"Primero, un diagnóstico completo de tu situación actual. Luego construimos el sistema que genera leads de forma constante — no dependiendo del azar ni de referidos."<br><br>"No es solo diseño ni redes. Es un sistema integrado: campañas que captan, WhatsApp que responde en menos de 30 segundos, CRM que registra todo y reportes que te dicen exactamente qué funciona."<br><br>"<strong>¿Esto se parece a lo que necesitas?</strong>"</div>
+        <ul class="tips">
+          <li class="good">Personaliza siempre: usa sus palabras exactas.</li>
+          <li class="good">Habla de resultados: "leads que llegan solos", no "automatización de CRM".</li>
+          <li class="good">Termina con pregunta de confirmación.</li>
+          <li class="warn">No menciones precios todavía.</li>
+          <li class="bad">No ataques a su agencia anterior ni a la competencia.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="script-step" onclick="toggleStep(this)">
+      <div class="ssh"><div class="ssh-l"><div class="snum">4</div><div><div class="slabel">Anclaje de valor + precio</div><div class="ssub">El momento de hablar de inversión sin perder el control</div></div></div><div style="display:flex;align-items:center;gap:.8rem"><span class="stime">⏱ 3–5 min</span><span class="sico">+</span></div></div>
+      <div class="sbody">
+        <div class="say">"Antes de decirte el número, déjame preguntarte algo: si este sistema te trajera 20 clientes nuevos al mes, <strong>¿cuánto vale eso para tu negocio?</strong>"<br><br>[Escuchar — ese número es tu ancla]<br><br>"Perfecto. Lo que hacemos vale una fracción de eso. Dependiendo del alcance, hablamos de una inversión mensual entre RD$30,000 y RD$85,000. <strong>El plan más usado por negocios como el tuyo es RD$55,000 al mes.</strong>"<br><br>"¿Eso está dentro de lo que tenías en mente?"</div>
+        <ul class="tips">
+          <li class="good">El ancla es clave: haz que calculen el valor antes de escuchar el precio.</li>
+          <li class="good">Usa "inversión" — nunca "costo" ni "precio".</li>
+          <li class="good">Da un rango primero. El precio exacto viene cuando hay compromiso.</li>
+          <li class="warn">Si dicen que es caro: "¿Caro comparado con qué?"</li>
+          <li class="bad">Si piden descuento: reduce alcance, nunca el precio directamente.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="script-step" onclick="toggleStep(this)">
+      <div class="ssh"><div class="ssh-l"><div class="snum">5</div><div><div class="slabel">Cierre y siguiente paso</div><div class="ssub">Conseguir el sí o el próximo compromiso concreto</div></div></div><div style="display:flex;align-items:center;gap:.8rem"><span class="stime">⏱ 2–4 min</span><span class="sico">+</span></div></div>
+      <div class="sbody">
+        <div class="say">"<strong>¿Hay algo que te impida avanzar hoy?</strong>"<br><br>[Si dicen que no] "Perfecto. Te envío la propuesta esta tarde. ¿Tienes 20 minutos el [día] para revisarla juntos?"<br><br>[Si hay objeción] "Entiendo. ¿Cuéntame más sobre eso?"<br><br>"Lo que sí te puedo decir: <strong>cada semana sin un sistema es una semana de leads que no capturaste.</strong> ¿Cuándo quieres que esto empiece?"</div>
+        <ul class="tips">
+          <li class="good">El cierre siempre es una pregunta, nunca una afirmación.</li>
+          <li class="good">"¿Hay algo que te impida avanzar?" saca las objeciones ocultas.</li>
+          <li class="good">Si no cierran hoy, sal con fecha + hora + propósito concreto.</li>
+          <li class="good">El follow-up es donde vive el 80% de los cierres.</li>
+          <li class="bad">Nunca preguntes "¿qué te pareció?" — es vaga y da espacio para escapar.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ════════════ CALCULADORA ════════════ -->
+<div class="page" id="pg-calc">
+<div class="wrap">
+  <div class="eyebrow">Calculadora de propuesta</div>
+  <div class="h2">CONSTRUYE<br>TU <span style="color:var(--p)">PROPUESTA.</span></div>
+  <p class="lead">Selecciona los servicios, ajusta y obtén el total al instante. Úsala en vivo con el cliente.</p>
+  <div class="calc-layout">
+    <div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <div class="eyebrow" style="margin-bottom:.9rem">Social Media Plan</div>
+        <div class="cgroup">
+          <label class="clabel">Plan base mensual</label>
+          <select class="cselect" id="c-smis" onchange="calcUpdate()">
+            <option value="0">Sin plan de redes</option>
+            <option value="30000">Core Activate — RD$30,000/mes</option>
+            <option value="55000">Growth Optimize — RD$55,000/mes ⭐</option>
+            <option value="85000">Dominate Scale — RD$85,000/mes</option>
+          </select>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <div class="eyebrow" style="margin-bottom:.9rem">CRM & Automatización</div>
+        <div class="cgroup">
+          <label class="clabel">Plan CRM</label>
+          <select class="cselect" id="c-crm" onchange="calcUpdate()">
+            <option value="0,0">Sin CRM</option>
+            <option value="15000,3000">Básico — 15k setup + 3k/mes</option>
+            <option value="21000,3600">Profesional — 21k setup + 3.6k/mes ⭐</option>
+            <option value="30000,4500">Enterprise — 30k setup + 4.5k/mes</option>
+          </select>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <div class="eyebrow" style="margin-bottom:.9rem">Campañas Ads</div>
+        <div class="cgroup">
+          <label class="clabel">Gestión publicitaria</label>
+          <select class="cselect" id="c-ads" onchange="calcUpdate()">
+            <option value="0">Sin gestión de Ads</option>
+            <option value="18000">Gestión Meta Ads — RD$18,000/mes</option>
+          </select>
+        </div>
+        <div class="cgroup">
+          <label class="clabel">Presupuesto de pauta <span id="pauta-lbl">RD$0</span></label>
+          <div class="slider-wrap">
+            <input type="range" class="cslider" id="c-pauta" min="0" max="90000" step="1000" value="0" oninput="calcUpdate()">
+            <span class="cslider-val" id="c-pauta-val">$0</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <div class="eyebrow" style="margin-bottom:.9rem">Producción adicional</div>
+        <button class="addon-btn" onclick="toggleAddon('foto',9000,this)"><span>📸</span><div><div style="font-size:.82rem;font-weight:600">Sesión fotográfica</div><div style="font-size:.68rem;color:var(--t3)">20 fotos editadas</div></div><span class="ap">+RD$9,000</span></button>
+        <button class="addon-btn" onclick="toggleAddon('reels',12000,this)"><span>🎬</span><div><div style="font-size:.82rem;font-weight:600">Paquete Reels (4)</div><div style="font-size:.68rem;color:var(--t3)">15–30 seg · música · subtítulos</div></div><span class="ap">+RD$12,000</span></button>
+        <button class="addon-btn" onclick="toggleAddon('video',15000,this)"><span>🎥</span><div><div style="font-size:.82rem;font-weight:600">Video profesional</div><div style="font-size:.68rem;color:var(--t3)">Hasta 2 min · edición completa</div></div><span class="ap">+RD$15,000</span></button>
+        <button class="addon-btn" onclick="toggleAddon('launch',9000,this)"><span>🚀</span><div><div style="font-size:.82rem;font-weight:600">Sesión de lanzamiento</div><div style="font-size:.68rem;color:var(--t3)">Pre-apertura · producto · teaser</div></div><span class="ap">+RD$9,000</span></button>
+      </div>
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:.9rem">Branding & Web (proyectos únicos)</div>
+        <button class="addon-btn" onclick="toggleAddon('brand',45000,this)"><span>✦</span><div><div style="font-size:.82rem;font-weight:600">Identidad visual completa</div><div style="font-size:.68rem;color:var(--t3)">Logo · paleta · manual de marca</div></div><span class="ap">+RD$45,000</span></button>
+        <button class="addon-btn" onclick="toggleAddon('landing',24000,this)"><span>🖥️</span><div><div style="font-size:.82rem;font-weight:600">Landing page de conversión</div><div style="font-size:.68rem;color:var(--t3)">UX/UI · mobile · CRM integrado</div></div><span class="ap">+RD$24,000</span></button>
+        <button class="addon-btn" onclick="toggleAddon('web',75000,this)"><span>🌐</span><div><div style="font-size:.82rem;font-weight:600">Sitio web completo</div><div style="font-size:.68rem;color:var(--t3)">Hasta 6 páginas · SEO · CMS</div></div><span class="ap">+RD$75,000</span></button>
+      </div>
+    </div>
+
+    <div class="calc-panel">
+      <div class="calc-lbl">Total mensual</div>
+      <div class="calc-big" id="c-total">RD$0</div>
+      <div style="font-size:.7rem;color:var(--t3);margin-top:.2rem">+ ITBIS 18% según aplique</div>
+      <div class="cdivider"></div>
+      <ul class="breakdown" id="c-breakdown"><li><span style="color:var(--t3)">Selecciona servicios →</span><span style="color:var(--t3)">$0</span></li></ul>
+      <div class="cdivider"></div>
+      <div class="crow"><span class="crow-l">Setup único (mes 1)</span><span class="crow-v a" id="c-setup">RD$0</span></div>
+      <div class="crow"><span class="crow-l">Proyectos únicos</span><span class="crow-v a" id="c-oneoff">RD$0</span></div>
+      <div class="crow"><span class="crow-l">Pauta publicitaria</span><span class="crow-v p" id="c-pauta-t">RD$0</span></div>
+      <div class="cdivider"></div>
+      <div class="calc-lbl" style="margin-top:0">Tu comisión mensual</div>
+      <div class="calc-big" style="font-size:2.4rem;color:var(--green)" id="c-comm">RD$0</div>
+      <div class="crow" style="margin-top:.4rem"><span class="crow-l">Comisión setup/proyectos</span><span class="crow-v g" id="c-comm-setup">RD$0</span></div>
+      <div class="crow"><span class="crow-l">Comisión año 1 (est.)</span><span class="crow-v g" id="c-comm-year">RD$0</span></div>
+      <button class="calc-cta-main" onclick="goToPropuesta()">Generar propuesta PDF →</button>
+      <button class="calc-cta-sec" onclick="resetCalc()">Limpiar</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ PROPUESTA PDF ════════════ -->
+<div class="page" id="pg-propuesta">
+<div class="wrap">
+  <div class="eyebrow">Propuesta & notas del cliente</div>
+  <div class="h2">GENERA TU<br><span style="color:var(--p)">PROPUESTA PDF.</span></div>
+  <p class="lead">Completa los datos del cliente y las notas de la reunión. Luego descarga la propuesta en PDF lista para enviar.</p>
+  <div class="notes-layout">
+    <div class="notes-form">
+      <div class="eyebrow" style="margin-bottom:1.2rem">Datos del cliente</div>
+      <div class="ngrid">
+        <div class="ngroup"><label class="nlabel">Nombre del cliente</label><input class="ninput" id="n-nombre" placeholder="Ej: María Rodríguez" oninput="previewUpdate()"></div>
+        <div class="ngroup"><label class="nlabel">Empresa / Negocio</label><input class="ninput" id="n-empresa" placeholder="Ej: Clínica Estética Bella" oninput="previewUpdate()"></div>
+      </div>
+      <div class="ngrid">
+        <div class="ngroup"><label class="nlabel">Industria</label>
+          <select class="nselect" id="n-industria" onchange="previewUpdate()">
+            <option value="">Seleccionar...</option>
+            <option>Inmobiliaria / Constructora</option>
+            <option>Clínica / Salud</option>
+            <option>Restaurante / Gastronomía</option>
+            <option>Empresa B2B</option>
+            <option>Marca Personal</option>
+            <option>Comercio Local</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="ngroup"><label class="nlabel">WhatsApp del cliente</label><input class="ninput" id="n-tel" placeholder="829-000-0000" oninput="previewUpdate()"></div>
+      </div>
+      <div class="ngroup"><label class="nlabel">Correo electrónico</label><input class="ninput" id="n-email" placeholder="cliente@empresa.com" oninput="previewUpdate()"></div>
+
+      <div class="divider"></div>
+      <div class="eyebrow" style="margin-bottom:1.2rem">Notas de la reunión</div>
+
+      <div class="ngroup"><label class="nlabel">Problema principal del cliente</label><textarea class="ntextarea" id="n-problema" placeholder="Describe el dolor/problema que mencionaron en la reunión..." oninput="previewUpdate()"></textarea></div>
+      <div class="ngroup"><label class="nlabel">Objetivo que quieren lograr</label><textarea class="ntextarea" id="n-objetivo" placeholder="¿Qué quieren lograr en los próximos 90 días?" oninput="previewUpdate()"></textarea></div>
+      <div class="ngroup"><label class="nlabel">Servicios seleccionados</label><textarea class="ntextarea" id="n-servicios" placeholder="Ej: Plan Growth Optimize + Gestión Meta Ads + Sesión fotográfica" oninput="previewUpdate()"></textarea></div>
+      <div class="ngrid">
+        <div class="ngroup"><label class="nlabel">Inversión mensual (RD$)</label><input class="ninput" id="n-mensual" placeholder="55,000" oninput="previewUpdate()"></div>
+        <div class="ngroup"><label class="nlabel">Inversión setup / única (RD$)</label><input class="ninput" id="n-setup" placeholder="0" oninput="previewUpdate()"></div>
+      </div>
+      <div class="ngroup"><label class="nlabel">Notas adicionales / próximos pasos</label><textarea class="ntextarea" id="n-notas" placeholder="Ej: Revisamos propuesta el jueves 15 a las 10am. Cliente quiere incluir video mensual." oninput="previewUpdate()"></textarea></div>
+      <div class="ngroup"><label class="nlabel">Fecha de la propuesta</label><input type="date" class="ninput" id="n-fecha" oninput="previewUpdate()"></div>
+    </div>
+
+    <!-- PREVIEW + PDF BUTTONS -->
+    <div class="notes-preview">
+      <div class="preview-title">Vista previa de propuesta</div>
+      <div class="preview-field"><div class="preview-field-label">Cliente</div><div class="preview-field-val" id="pv-nombre">—</div></div>
+      <div class="preview-field"><div class="preview-field-label">Empresa</div><div class="preview-field-val" id="pv-empresa">—</div></div>
+      <div class="preview-field"><div class="preview-field-label">Industria</div><div class="preview-field-val" id="pv-industria">—</div></div>
+      <div class="preview-field"><div class="preview-field-label">Contacto</div><div class="preview-field-val" id="pv-contacto">—</div></div>
+      <div class="divider" style="margin:1rem 0"></div>
+      <div class="preview-field"><div class="preview-field-label">Problema identificado</div><div class="preview-field-val" id="pv-problema" style="font-size:.78rem;color:var(--t2)">—</div></div>
+      <div class="preview-field"><div class="preview-field-label">Objetivo</div><div class="preview-field-val" id="pv-objetivo" style="font-size:.78rem;color:var(--t2)">—</div></div>
+      <div class="preview-field"><div class="preview-field-label">Servicios</div><div class="preview-field-val" id="pv-servicios" style="font-size:.78rem;color:var(--t2)">—</div></div>
+      <div class="divider" style="margin:1rem 0"></div>
+      <div class="preview-field">
+        <div class="preview-field-label">Inversión mensual</div>
+        <div class="preview-field-val" id="pv-mensual" style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--p)">RD$0</div>
+      </div>
+      <div class="preview-field">
+        <div class="preview-field-label">Setup / único</div>
+        <div class="preview-field-val" id="pv-setup" style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--amber)">RD$0</div>
+      </div>
+      <div class="preview-field"><div class="preview-field-label">Próximos pasos</div><div class="preview-field-val" id="pv-notas" style="font-size:.78rem;color:var(--t2)">—</div></div>
+      <div class="preview-field"><div class="preview-field-label">Fecha</div><div class="preview-field-val" id="pv-fecha">—</div></div>
+      <button class="pdf-btn" id="btn-pdf" onclick="generarPDF()">
+        <span>📄</span> Descargar Propuesta PDF
+      </button>
+      <button class="pdf-btn-sec" onclick="limpiarNotas()">
+        <span>🗑</span> Limpiar formulario
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ OBJECIONES ════════════ -->
+<div class="page" id="pg-objeciones">
+<div class="wrap">
+  <div class="eyebrow">Manejo de objeciones</div>
+  <div class="h2">CADA OBJECIÓN<br>ES UNA <span style="color:var(--p)">PREGUNTA.</span></div>
+  <p class="lead">El cliente no objeta para rechazarte. Objeta porque aún no entendió el valor. Tu trabajo es decodificar qué hay detrás de cada frase.</p>
+  <div class="obj-grid">
+    <div class="obj-card" onclick="toggleObj(this)"><div class="obj-hd"><div class="obj-hd-l"><span class="obj-tag">Precio</span><span class="obj-q">"Es muy caro"</span></div><span class="obj-ico">+</span></div><div class="obj-body"><div class="obj-resp">"Entiendo. Déjame preguntarte: si este sistema te trajera 15 clientes nuevos al mes, ¿cuánto valdría eso? [Esperar]. Entonces hablamos de una inversión de [precio] para generar [su número]. ¿Cuándo empieza a tener sentido?"</div><div class="obj-strat"><strong>Detrás:</strong> No vieron el valor. Nunca respondas precio con precio — responde con su propio cálculo de retorno.</div></div></div>
+    <div class="obj-card" onclick="toggleObj(this)"><div class="obj-hd"><div class="obj-hd-l"><span class="obj-tag">Timing</span><span class="obj-q">"Lo voy a pensar"</span></div><span class="obj-ico">+</span></div><div class="obj-body"><div class="obj-resp">"Me parece bien. Para que puedas pensarlo mejor: ¿qué información te hace falta? Y mientras: cada semana es una semana de leads que no capturaste. ¿Qué debería pasar para que lo decidas esta semana?"</div><div class="obj-strat"><strong>Detrás:</strong> Hay una objeción real no expresada. "Lo pienso" casi siempre significa "no me convenciste todavía".</div></div></div>
+    <div class="obj-card" onclick="toggleObj(this)"><div class="obj-hd"><div class="obj-hd-l"><span class="obj-tag">Timing</span><span class="obj-q">"Ahora no es el momento"</span></div><span class="obj-ico">+</span></div><div class="obj-body"><div class="obj-resp">"Entiendo. ¿Cuándo sería el momento ideal? [Escuchar]. Y mientras llega ese momento, ¿tu competencia está esperando también? La mayoría de nuestros clientes dijeron lo mismo — y lo que nos dicen es que ojalá lo hubieran hecho 3 meses antes."</div><div class="obj-strat"><strong>Detrás:</strong> Miedo a comprometerse. Crea urgencia real con consecuencias de esperar, no con presión artificial.</div></div></div>
+    <div class="obj-card" onclick="toggleObj(this)"><div class="obj-hd"><div class="obj-hd-l"><span class="obj-tag">Autoridad</span><span class="obj-q">"Debo consultarlo con mi socio"</span></div><span class="obj-ico">+</span></div><div class="obj-body"><div class="obj-resp">"Claro. ¿Qué tal si agendamos una reunión los tres? Así respondo sus preguntas directamente y no pierdes tiempo haciéndole el relay. ¿Cuándo tienen ambos 20 minutos?"</div><div class="obj-strat"><strong>Detrás:</strong> El decisor no está en la sala. Si se niegan a incluirlo, es señal de que el propio prospecto no está convencido.</div></div></div>
+    <div class="obj-card" onclick="toggleObj(this)"><div class="obj-hd"><div class="obj-hd-l"><span class="obj-tag">Confianza</span><span class="obj-q">"¿Y si no da resultados?"</span></div><span class="obj-ico">+</span></div><div class="obj-body"><div class="obj-resp">"La pregunta correcta. Garantizamos la ejecución del sistema — estrategia, diseño, automatización y análisis. Los resultados dependen también de tu producto y mercado. Tenemos clientes que pasaron de 0 a 400 leads mensuales. ¿Quieres ver uno de esos casos?"</div><div class="obj-strat"><strong>Detrás:</strong> Falta de prueba social. No prometas resultados garantizados — ofrece prueba social específica de su industria.</div></div></div>
+    <div class="obj-card" onclick="toggleObj(this)"><div class="obj-hd"><div class="obj-hd-l"><span class="obj-tag">Competencia</span><span class="obj-q">"Ya tengo alguien que me hace las redes"</span></div><span class="obj-ico">+</span></div><div class="obj-body"><div class="obj-resp">"Qué bien. ¿Cuántos leads te está generando ese sistema al mes? [Escuchar]. ¿Y cómo sabes que viene de ahí? Si puedes medirlo, perfecto — si no, vale la pena comparar. No te pedimos que cambies hoy. Solo que nos dejes mostrarte lo que haríamos diferente."</div><div class="obj-strat"><strong>Detrás:</strong> Tienen a alguien pero no miden resultados. La pregunta sobre los leads casi siempre saca la verdad.</div></div></div>
+    <div class="obj-card" onclick="toggleObj(this)"><div class="obj-hd"><div class="obj-hd-l"><span class="obj-tag">Precio</span><span class="obj-q">"¿Me pueden hacer un descuento?"</span></div><span class="obj-ico">+</span></div><div class="obj-body"><div class="obj-resp">"No trabajamos con descuentos — pero sí podemos ajustar el alcance. Si arrancamos con un plan más acotado y vemos resultados, escalamos. ¿Qué parte del servicio es la más prioritaria para ti ahora mismo?"</div><div class="obj-strat"><strong>Detrás:</strong> Quieren lo mismo por menos. Nunca bajes el precio — reduce el alcance. Mantiene el valor percibido.</div></div></div>
+    <div class="obj-card" onclick="toggleObj(this)"><div class="obj-hd"><div class="obj-hd-l"><span class="obj-tag">Confianza</span><span class="obj-q">"No sé si una agencia es para mí"</span></div><span class="obj-ico">+</span></div><div class="obj-body"><div class="obj-resp">"Totalmente válido. No somos una agencia tradicional — somos un sistema. Y empezamos con un diagnóstico gratuito, así que el primer paso no te cuesta nada. ¿Qué perdemos si lo exploramos?"</div><div class="obj-strat"><strong>Detrás:</strong> Experiencias previas malas. Reposiciona E7 como "sistema" y baja la barrera con el diagnóstico gratis.</div></div></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="eyebrow" style="margin-bottom:.5rem">Técnicas de cierre</div>
+  <div class="h2" style="font-size:clamp(1.8rem,4vw,3rem)">LAS 6 QUE <span style="color:var(--p)">CIERRAN.</span></div>
+  <div class="closer-grid">
+    <div class="closer-c"><div class="closer-n">01</div><div class="closer-t">Cierre alternativo</div><div class="closer-d">Das dos opciones — ambas son sí. El cliente decide cómo, no si.</div><div class="closer-p">"¿Arrancamos con Growth esta semana o prefieres empezar con Core y escalar en 60 días?"</div></div>
+    <div class="closer-c"><div class="closer-n">02</div><div class="closer-t">Cierre de urgencia</div><div class="closer-d">Crea una razón real para decidir ahora. Nunca urgencia falsa.</div><div class="closer-p">"Tenemos cupo para un cliente nuevo este mes. Si cerramos hoy, arrancamos el lunes."</div></div>
+    <div class="closer-c"><div class="closer-n">03</div><div class="closer-t">Cierre de resumen</div><div class="closer-d">Repites todo lo que acordaron para que el cliente escuche el valor acumulado.</div><div class="closer-p">"Entonces hacemos [A], [B] y [C] — todo por RD$X al mes. ¿Cuándo empezamos?"</div></div>
+    <div class="closer-c"><div class="closer-n">04</div><div class="closer-t">Cierre de prueba social</div><div class="closer-d">Usas un caso similar para reducir el riesgo percibido.</div><div class="closer-p">"Una inmobiliaria como la tuya empezó hace 4 meses — hoy genera 60 leads al mes. ¿Te cuento cómo?"</div></div>
+    <div class="closer-c"><div class="closer-n">05</div><div class="closer-t">Costo de no hacer nada</div><div class="closer-d">Calculas cuánto le cuesta seguir igual. El "no" también tiene precio.</div><div class="closer-p">"Si captaras 20 clientes nuevos con ticket de RD$5,000 = RD$100,000/mes. ¿Cuánto te cuesta esperar?"</div></div>
+    <div class="closer-c"><div class="closer-n">06</div><div class="closer-t">Siguiente paso concreto</div><div class="closer-d">Cuando no cierran hoy, sal con fecha + hora + propósito. Nunca "hablamos".</div><div class="closer-p">"Te envío la propuesta hoy a las 6pm. ¿Tienes 20 min el jueves a las 10am para revisarla?"</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ MENSAJES ════════════ -->
+<div class="page" id="pg-mensajes">
+<div class="wrap">
+  <div class="eyebrow">Plantillas de mensajes</div>
+  <div class="h2">COPIA,<br><span style="color:var(--p)">PERSONALIZA</span><br>Y ENVÍA.</div>
+  <p class="lead">Mensajes probados para cada momento del ciclo de venta. Siempre personaliza el nombre antes de enviar.</p>
+  <div class="msg-grid">
+    <div class="msg-card" onclick="toggleMsg(this)"><div class="msg-hd"><div class="msg-hd-l"><div class="msg-icon">👋</div><div><div class="msg-title">Primer contacto</div><div class="msg-sub">Cuando llega el lead por primera vez</div></div></div><span class="msg-ico">+</span></div><div class="msg-body"><div class="msg-text" id="m1">Hola [Nombre] 👋 Soy [tu nombre] del equipo de E7 Visual Studio.
+
+Vi que te interesó lo que hacemos — me alegra mucho.
+
+Antes de enviarte información genérica, me gustaría entender qué está pasando exactamente en tu negocio para ver si podemos ayudarte de verdad.
+
+¿Tienes 5 minutos para contarme en qué estás enfocado ahora mismo?</div><button class="copy-btn" onclick="copyMsg('m1',this)">Copiar</button></div></div>
+    <div class="msg-card" onclick="toggleMsg(this)"><div class="msg-hd"><div class="msg-hd-l"><div class="msg-icon">📅</div><div><div class="msg-title">Confirmar reunión</div><div class="msg-sub">24h antes del encuentro</div></div></div><span class="msg-ico">+</span></div><div class="msg-body"><div class="msg-text" id="m2">Hola [Nombre] 👋 Te escribo para confirmar nuestra reunión de mañana [día] a las [hora].
+
+Para aprovechar mejor el tiempo, ¿me puedes decir cuál es tu mayor reto con el marketing digital ahora mismo?
+
+¡Nos vemos mañana!</div><button class="copy-btn" onclick="copyMsg('m2',this)">Copiar</button></div></div>
+    <div class="msg-card" onclick="toggleMsg(this)"><div class="msg-hd"><div class="msg-hd-l"><div class="msg-icon">📄</div><div><div class="msg-title">Envío de propuesta</div><div class="msg-sub">Inmediatamente después de la reunión</div></div></div><span class="msg-ico">+</span></div><div class="msg-body"><div class="msg-text" id="m3">Hola [Nombre], fue un gusto hablar contigo.
+
+Como prometí, aquí está la propuesta personalizada para [Negocio]: [link o adjunto]
+
+Está diseñada para resolver exactamente lo que conversamos — [mencionar el problema específico].
+
+¿Tienes 20 minutos esta semana para revisarla juntos? Prefiero que la veamos en vivo para que entiendas todo el alcance.
+
+¿Te queda bien el [día] a las [hora]?</div><button class="copy-btn" onclick="copyMsg('m3',this)">Copiar</button></div></div>
+    <div class="msg-card" onclick="toggleMsg(this)"><div class="msg-hd"><div class="msg-hd-l"><div class="msg-icon">🔄</div><div><div class="msg-title">Follow-up — Sin respuesta</div><div class="msg-sub">3 días sin respuesta</div></div></div><span class="msg-ico">+</span></div><div class="msg-body"><div class="msg-text" id="m4">Hola [Nombre], ¿cómo estás?
+
+Te escribo por la propuesta que te envié el [fecha]. Sé que la agenda aprieta.
+
+¿Tuviste oportunidad de verla? Si hay algo que no quedó claro o quieres ajustar el alcance, con gusto lo resolvemos.
+
+¿Hay algo que te haya generado duda?</div><button class="copy-btn" onclick="copyMsg('m4',this)">Copiar</button></div></div>
+    <div class="msg-card" onclick="toggleMsg(this)"><div class="msg-hd"><div class="msg-hd-l"><div class="msg-icon">💡</div><div><div class="msg-title">Follow-up de valor</div><div class="msg-sub">Cuando llevan tiempo sin responder</div></div></div><span class="msg-ico">+</span></div><div class="msg-body"><div class="msg-text" id="m5">Hola [Nombre] 👋
+
+Pensando en lo que conversamos, quería compartirte algo útil: [insight relevante del sector — ej: "Los negocios de salud que automatizan el WhatsApp reducen el no-show en un 35%"].
+
+No es para venderte nada — es algo que creo que te puede servir independientemente de si trabajamos juntos.
+
+¿Cómo van las cosas por el negocio?</div><button class="copy-btn" onclick="copyMsg('m5',this)">Copiar</button></div></div>
+    <div class="msg-card" onclick="toggleMsg(this)"><div class="msg-hd"><div class="msg-hd-l"><div class="msg-icon">🎯</div><div><div class="msg-title">Cierre con urgencia</div><div class="msg-sub">Cuando hay interés pero no deciden</div></div></div><span class="msg-ico">+</span></div><div class="msg-body"><div class="msg-text" id="m6">Hola [Nombre], sé que estás evaluando la propuesta.
+
+Quería avisarte que este mes tenemos cupo para incorporar [1/2] cliente nuevo al sistema. Una vez que ese cupo se llena, el próximo inicio sería el [fecha próximo mes].
+
+No te digo esto para presionarte — te lo digo porque quiero asegurarme de que puedas empezar cuando lo planificaste.
+
+¿Qué necesitas para tomar la decisión esta semana?</div><button class="copy-btn" onclick="copyMsg('m6',this)">Copiar</button></div></div>
+    <div class="msg-card" onclick="toggleMsg(this)"><div class="msg-hd"><div class="msg-hd-l"><div class="msg-icon">✅</div><div><div class="msg-title">Bienvenida al cliente</div><div class="msg-sub">Cuando el cliente dice que sí</div></div></div><span class="msg-ico">+</span></div><div class="msg-body"><div class="msg-text" id="m7">¡Excelente decisión, [Nombre]! 🎉
+
+Bienvenido(a) a E7 Visual Studio. Estamos listos para hacer grandes cosas juntos.
+
+Los próximos pasos:
+1. Te enviamos el contrato en las próximas 2 horas
+2. Coordinamos el kick-off para [fecha]
+3. En el kick-off definimos acceso a cuentas y arrancamos
+
+¿Alguna pregunta antes de comenzar?</div><button class="copy-btn" onclick="copyMsg('m7',this)">Copiar</button></div></div>
+    <div class="msg-card" onclick="toggleMsg(this)"><div class="msg-hd"><div class="msg-hd-l"><div class="msg-icon">💔</div><div><div class="msg-title">Cliente que dijo no</div><div class="msg-sub">Para mantener la relación abierta</div></div></div><span class="msg-ico">+</span></div><div class="msg-body"><div class="msg-text" id="m8">Hola [Nombre], entiendo perfectamente tu decisión.
+
+Sin presiones — cada negocio tiene su momento y respeto eso.
+
+Me gustaría mantenernos en contacto. Si en algún momento cambia la situación o quieres explorar algo puntual, aquí estaré.
+
+Y si conoces a alguien que pueda necesitar lo que hacemos, siempre agradezco la referencia 🙏
+
+¡Mucho éxito!</div><button class="copy-btn" onclick="copyMsg('m8',this)">Copiar</button></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ CHECKLIST ════════════ -->
+<div class="page" id="pg-checklist">
+<div class="wrap">
+  <div class="eyebrow">Checklist & métricas</div>
+  <div class="h2">TU <span style="color:var(--p)">TABLERO</span><br>DE CONTROL.</div>
+  <p class="lead">Monitorea tu rendimiento y completa las tareas de cada etapa del proceso de venta.</p>
+  <div class="kpi-dash">
+    <div class="kpi-box"><div class="kpi-lbl">Leads contactados</div><input type="number" class="kpi-inp" id="k-leads" value="0" oninput="kpiUpdate()"><div class="kpi-lbl" style="margin-top:.4rem">Meta: <span style="color:var(--p)">30/mes</span></div></div>
+    <div class="kpi-box"><div class="kpi-lbl">Reuniones</div><input type="number" class="kpi-inp" id="k-meet" value="0" oninput="kpiUpdate()"><div class="kpi-lbl" style="margin-top:.4rem">Tasa: <span id="r-meet" style="color:var(--p)">0%</span></div></div>
+    <div class="kpi-box"><div class="kpi-lbl">Propuestas enviadas</div><input type="number" class="kpi-inp" id="k-prop" value="0" oninput="kpiUpdate()"><div class="kpi-lbl" style="margin-top:.4rem">Tasa: <span id="r-prop" style="color:var(--p)">0%</span></div></div>
+    <div class="kpi-box"><div class="kpi-lbl">Cierres</div><input type="number" class="kpi-inp" id="k-close" value="0" oninput="kpiUpdate()"><div class="kpi-lbl" style="margin-top:.4rem">Tasa: <span id="r-close" style="color:var(--green)">0%</span></div></div>
+  </div>
+  <div class="card" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;text-align:center;margin-bottom:2rem">
+    <div><div style="font-size:.62rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">Comisión mes (est.)</div><div id="k-comm" style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--green)">RD$0</div></div>
+    <div><div style="font-size:.62rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">Ticket prom. (RD$)</div><input type="number" class="kpi-inp" id="k-ticket" value="55000" style="font-size:.9rem;width:100px" oninput="kpiUpdate()"></div>
+    <div><div style="font-size:.62rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">Pipeline acumulado</div><div id="k-pipe" style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--p)">RD$0</div></div>
+  </div>
+  <div class="cl-grid">
+    <div class="clgroup"><div class="clgroup-title">Antes de cada reunión</div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Investigar el negocio en Google e Instagram</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Revisar su presencia digital actual</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Identificar su competencia directa</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Preparar 3-5 preguntas personalizadas</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Calcular propuesta en la calculadora E7</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Confirmar reunión 24h antes por WhatsApp</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Tener casos de éxito listos por industria</div></div>
+    </div>
+    <div class="clgroup"><div class="clgroup-title">Durante la reunión</div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Declarar que no vas a vender todavía</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Escuchar el 80% del tiempo</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Anotar el problema en sus propias palabras</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Hacer el ancla de valor antes del precio</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Confirmar comprensión antes de avanzar</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Salir con próximo paso concreto (fecha+hora)</div></div>
+    </div>
+    <div class="clgroup"><div class="clgroup-title">Post reunión</div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Enviar propuesta en menos de 2 horas</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Registrar en CRM con notas</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Programar follow-up a 3 días</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Enviar mensaje de revisión de propuesta</div></div>
+      <div class="cli" onclick="this.classList.toggle('done')"><div class="cli-box"></div><div class="cli-text">Añadir a secuencia de nurturing si no cierra</div></div>
+    </div>
+    <div class="clgroup"><div class="clgroup-title" style="color:var(--red)">Lo que NUNCA debes hacer</div>
+      <div class="cli"><div class="cli-box" style="border-color:var(--red);background:rgba(239,68,68,.1)"></div><div class="cli-text">Dar el precio antes de establecer el valor</div></div>
+      <div class="cli"><div class="cli-box" style="border-color:var(--red);background:rgba(239,68,68,.1)"></div><div class="cli-text">Hacer descuento sin reducir el alcance</div></div>
+      <div class="cli"><div class="cli-box" style="border-color:var(--red);background:rgba(239,68,68,.1)"></div><div class="cli-text">Dejar reunión sin próximo paso concreto</div></div>
+      <div class="cli"><div class="cli-box" style="border-color:var(--red);background:rgba(239,68,68,.1)"></div><div class="cli-text">Atacar a la competencia del cliente</div></div>
+      <div class="cli"><div class="cli-box" style="border-color:var(--red);background:rgba(239,68,68,.1)"></div><div class="cli-text">Prometer resultados garantizados en números</div></div>
+      <div class="cli"><div class="cli-box" style="border-color:var(--red);background:rgba(239,68,68,.1)"></div><div class="cli-text">Abandonar un lead después de un "lo pienso"</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- jsPDF via CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+/* NAV */
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('on');
+    p.style.display='none';
+  });
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  const target=document.getElementById('pg-'+id);
+  if(target){target.classList.add('on');target.style.display='block';}
+  btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goToPropuesta(){
+  // Copy totals to propuesta page
+  const total=document.getElementById('c-total').textContent;
+  const setup=document.getElementById('c-setup').textContent;
+  if(document.getElementById('n-mensual').value===''){
+    document.getElementById('n-mensual').value=total.replace('RD$','').replace(/,/g,'');
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('pg-propuesta').classList.add('on');
+  document.querySelectorAll('.ntab')[3].classList.add('on');
+  previewUpdate();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* SCRIPT STEPS */
+function toggleStep(el){el.classList.toggle('open')}
+
+/* OBJECIONES */
+function toggleObj(el){
+  const o=el.classList.contains('open');
+  document.querySelectorAll('.obj-card.open').forEach(c=>c.classList.remove('open'));
+  if(!o)el.classList.add('open');
+}
+
+/* MENSAJES */
+function toggleMsg(el){
+  const o=el.classList.contains('open');
+  document.querySelectorAll('.msg-card.open').forEach(c=>c.classList.remove('open'));
+  if(!o)el.classList.add('open');
+}
+function copyMsg(id,btn){
+  const t=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(t).then(()=>{
+    btn.textContent='✓ Copiado';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('done')},2200);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=t;
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent='✓ Copiado';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('done')},2200);
+  });
+}
+
+/* CALCULADORA */
+const addons={};
+function fmtRD(n){return'RD$'+Math.round(n).toLocaleString('en-US')}
+function calcUpdate(){
+  const smis=+document.getElementById('c-smis').value||0;
+  const crmRaw=document.getElementById('c-crm').value.split(',');
+  const crmSetup=+crmRaw[0]||0,crmM=+crmRaw[1]||0;
+  const ads=+document.getElementById('c-ads').value||0;
+  const pauta=+document.getElementById('c-pauta').value||0;
+  document.getElementById('c-pauta-val').textContent='RD$'+pauta.toLocaleString();
+  const monthAdd=['foto','reels','video','launch'];
+  const oneAdd=['brand','landing','web'];
+  let mAdd=0,oAdd=0;
+  monthAdd.forEach(k=>{if(addons[k])mAdd+=addons[k]});
+  oneAdd.forEach(k=>{if(addons[k])oAdd+=addons[k]});
+  const totalM=smis+crmM+ads+mAdd;
+  document.getElementById('c-total').textContent=fmtRD(totalM);
+  document.getElementById('c-setup').textContent=fmtRD(crmSetup);
+  document.getElementById('c-oneoff').textContent=fmtRD(oAdd);
+  document.getElementById('c-pauta-t').textContent=fmtRD(pauta);
+  const commM=Math.round(totalM*0.10);
+  const commS=Math.round((crmSetup+oAdd)*0.08);
+  document.getElementById('c-comm').textContent=fmtRD(commM);
+  document.getElementById('c-comm-setup').textContent=fmtRD(commS);
+  document.getElementById('c-comm-year').textContent=fmtRD(commM*12+commS);
+  // breakdown
+  const items=[];
+  const names={30000:'Core Activate',55000:'Growth Optimize',85000:'Dominate Scale'};
+  if(smis)items.push([names[smis]||'Plan Social',smis]);
+  if(crmM)items.push(['CRM mensual',crmM]);
+  if(ads)items.push(['Gestión Ads',ads]);
+  if(addons.foto)items.push(['Sesión fotográfica',addons.foto]);
+  if(addons.reels)items.push(['Paquete Reels',addons.reels]);
+  if(addons.video)items.push(['Video profesional',addons.video]);
+  if(addons.launch)items.push(['Sesión lanzamiento',addons.launch]);
+  const bl=document.getElementById('c-breakdown');
+  if(!items.length){bl.innerHTML='<li><span style="color:var(--t3)">Selecciona servicios →</span><span style="color:var(--t3)">—</span></li>';return;}
+  bl.innerHTML=items.map(([l,v])=>`<li><span>${l}</span><span>${fmtRD(v)}</span></li>`).join('');
+  if(totalM)bl.innerHTML+=`<li class="tot"><span>Total mensual</span><span>${fmtRD(totalM)}</span></li>`;
+}
+function toggleAddon(k,p,btn){
+  if(addons[k]){delete addons[k];btn.classList.remove('on')}
+  else{addons[k]=p;btn.classList.add('on')}
+  calcUpdate();
+}
+function resetCalc(){
+  ['c-smis','c-crm','c-ads'].forEach(id=>document.getElementById(id).value=document.getElementById(id).options[0].value);
+  document.getElementById('c-pauta').value=0;
+  document.getElementById('c-pauta-val').textContent='RD$0';
+  Object.keys(addons).forEach(k=>delete addons[k]);
+  document.querySelectorAll('.addon-btn.on').forEach(b=>b.classList.remove('on'));
+  calcUpdate();
+}
+
+/* PREVIEW NOTAS */
+function previewUpdate(){
+  const g=id=>document.getElementById(id).value||'—';
+  document.getElementById('pv-nombre').textContent=g('n-nombre');
+  document.getElementById('pv-empresa').textContent=g('n-empresa');
+  document.getElementById('pv-industria').textContent=g('n-industria');
+  const tel=g('n-tel'),email=g('n-email');
+  document.getElementById('pv-contacto').textContent=(tel!=='—'||email!=='—')?`${tel} · ${email}`:'—';
+  document.getElementById('pv-problema').textContent=g('n-problema');
+  document.getElementById('pv-objetivo').textContent=g('n-objetivo');
+  document.getElementById('pv-servicios').textContent=g('n-servicios');
+  const m=document.getElementById('n-mensual').value;
+  document.getElementById('pv-mensual').textContent=m?'RD$'+parseInt(m).toLocaleString():'RD$0';
+  const s=document.getElementById('n-setup').value;
+  document.getElementById('pv-setup').textContent=s&&+s>0?'RD$'+parseInt(s).toLocaleString():'RD$0';
+  document.getElementById('pv-notas').textContent=g('n-notas');
+  const f=document.getElementById('n-fecha').value;
+  document.getElementById('pv-fecha').textContent=f?new Date(f+'T12:00:00').toLocaleDateString('es-DO',{year:'numeric',month:'long',day:'numeric'}):'—';
+}
+function limpiarNotas(){
+  ['n-nombre','n-empresa','n-tel','n-email','n-problema','n-objetivo','n-servicios','n-mensual','n-setup','n-notas','n-fecha'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('n-industria').value='';
+  previewUpdate();
+}
+// set today's date
+window.addEventListener('DOMContentLoaded',()=>{
+  // Ensure first page visible
+  const firstPage=document.getElementById('pg-precios');
+  if(firstPage)firstPage.style.display='block';
+  // Set today date
+  const fechaEl=document.getElementById('n-fecha');
+  if(fechaEl)fechaEl.value=new Date().toISOString().split('T')[0];
+  previewUpdate();
+  calcUpdate();
+});
+
+/* ════ PDF GENERATOR ════ */
+function generarPDF(){
+  if(!window.jspdf){
+    alert('El generador de PDF está cargando. Por favor espera un momento e intenta de nuevo.');
+    return;
+  }
+  const btn=document.getElementById('btn-pdf');
+  btn.disabled=true;btn.innerHTML='<span>⏳</span> Generando...';
+  setTimeout(()=>{
+    try{
+      const {jsPDF}=window.jspdf;
+      const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+      const W=210,H=297,M=18;
+      let y=0;
+
+      // helpers
+      const g=id=>document.getElementById(id).value||'';
+      const nombre=g('n-nombre')||'Cliente';
+      const empresa=g('n-empresa')||'';
+      const industria=g('n-industria')||'';
+      const tel=g('n-tel')||'';
+      const email=g('n-email')||'';
+      const problema=g('n-problema')||'';
+      const objetivo=g('n-objetivo')||'';
+      const servicios=g('n-servicios')||'';
+      const mensual=g('n-mensual')||'0';
+      const setup=g('n-setup')||'0';
+      const notas=g('n-notas')||'';
+      const fecha=document.getElementById('pv-fecha').textContent;
+
+      // COVER PAGE
+      // Purple header block
+      doc.setFillColor(91,63,212);
+      doc.rect(0,0,W,55,'F');
+      // Logo area
+      doc.setTextColor(255,255,255);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(28);
+      doc.text('E7 VISUAL STUDIO',M,22);
+      doc.setFontSize(9);
+      doc.setFont('helvetica','normal');
+      doc.setTextColor(196,181,253);
+      doc.text('More than an agency, we\'re an experience',M,30);
+
+      // Ref line
+      doc.setFontSize(8);
+      doc.setTextColor(196,181,253);
+      doc.text(`Propuesta preparada exclusivamente para ${nombre} · ${fecha}`,M,42);
+      doc.text('Documento confidencial · E7 Visual Studio SRL',M,48);
+
+      y=70;
+      // Client block
+      doc.setFillColor(22,20,40);
+      doc.roundedRect(M,y,W-M*2,38,4,4,'F');
+      doc.setTextColor(155,135,245);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(7);
+      doc.text('PREPARADO PARA',M+8,y+8);
+      doc.setTextColor(242,238,255);
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(18);
+      doc.text(nombre,M+8,y+18);
+      if(empresa){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(155,135,245);doc.text(empresa,M+8,y+26);}
+      if(industria){doc.setFontSize(8);doc.setTextColor(155,135,245);doc.text(industria,M+8,y+32);}
+      // contact
+      if(tel||email){
+        doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(155,135,245);
+        doc.text([tel,email].filter(Boolean).join('  ·  '),W-M-8,y+32,'right');
+      }
+
+      y+=50;
+      // Section: Diagnóstico
+      const drawSection=(title,content,yPos)=>{
+        doc.setFillColor(15,14,28);
+        doc.roundedRect(M,yPos,W-M*2,8,2,2,'F');
+        doc.setTextColor(155,135,245);doc.setFont('helvetica','bold');doc.setFontSize(8);
+        doc.text(title.toUpperCase(),M+5,yPos+5.5);
+        yPos+=12;
+        if(content){
+          doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(200,195,230);
+          const lines=doc.splitTextToSize(content,W-M*2-4);
+          doc.text(lines,M+2,yPos);
+          yPos+=lines.length*4.5+4;
+        }
+        return yPos;
+      };
+
+      if(problema)y=drawSection('Problema identificado',problema,y);
+      if(objetivo)y=drawSection('Objetivo a lograr',objetivo,y);
+      if(servicios)y=drawSection('Servicios incluidos en esta propuesta',servicios,y);
+
+      // INVESTMENT BLOCK
+      y+=4;
+      doc.setFillColor(91,63,212);
+      doc.roundedRect(M,y,W-M*2,42,4,4,'F');
+      doc.setTextColor(196,181,253);doc.setFont('helvetica','bold');doc.setFontSize(8);
+      doc.text('ESTRUCTURA DE INVERSIÓN',M+8,y+9);
+      doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(22);
+      const mNum=parseInt(mensual.replace(/[^0-9]/g,''))||0;
+      doc.text('RD$'+mNum.toLocaleString(),M+8,y+22);
+      doc.setFontSize(9);doc.setTextColor(196,181,253);doc.text('inversión mensual + ITBIS',M+8,y+29);
+      const sNum=parseInt(setup.replace(/[^0-9]/g,''))||0;
+      if(sNum>0){
+        doc.setFontSize(12);doc.setTextColor(255,255,255);
+        doc.text('RD$'+sNum.toLocaleString(),W-M-8,y+22,'right');
+        doc.setFontSize(8);doc.setTextColor(196,181,253);doc.text('setup inicial (único)',W-M-8,y+29,'right');
+      }
+      doc.setFontSize(8);doc.setTextColor(255,255,255);
+      doc.text('Precio en RD$ · No incluye ITBIS 18% · Los precios son por período mensual',M+8,y+37);
+      y+=50;
+
+      // PRÓXIMOS PASOS
+      if(notas){
+        y=drawSection('Próximos pasos / Notas',notas,y);
+      }
+
+      // What's next block
+      y+=4;
+      if(y>230){doc.addPage();y=M;}
+      doc.setFillColor(22,20,40);
+      doc.roundedRect(M,y,W-M*2,36,4,4,'F');
+      doc.setTextColor(155,135,245);doc.setFont('helvetica','bold');doc.setFontSize(8);
+      doc.text('¿CÓMO EMPEZAMOS?',M+8,y+9);
+      doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(200,195,230);
+      const steps=['1. Firma del contrato y primer pago','2. Kick-off de arranque (reunión de inicio)','3. Acceso a cuentas y definición de estrategia','4. Producción y lanzamiento del sistema'];
+      steps.forEach((s,i)=>{doc.text(s,M+8,y+16+i*5.2)});
+      y+=44;
+
+      // FOOTER block
+      y=H-30;
+      doc.setFillColor(91,63,212);
+      doc.rect(0,y,W,30,'F');
+      doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(10);
+      doc.text('E7 VISUAL STUDIO SRL',M,y+10);
+      doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(196,181,253);
+      doc.text('829-927-1515  ·  hola@e7visualstudio.com  ·  Plaza Amer, Rómulo B. 1212',M,y+17);
+      doc.text('www.e7visualstudiodr.com',M,y+24);
+      doc.setTextColor(255,255,255);doc.setFontSize(7);
+      doc.text('Este documento es confidencial y fue preparado exclusivamente para el cliente indicado.',W-M,y+24,'right');
+
+      const fname=`E7-Propuesta-${nombre.replace(/\s+/g,'-')}-${new Date().toISOString().split('T')[0]}.pdf`;
+      doc.save(fname);
+    }catch(e){
+      alert('Error generando PDF: '+e.message);
+      console.error(e);
+    }
+    btn.disabled=false;
+    btn.innerHTML='<span>📄</span> Descargar Propuesta PDF';
+  },100);
+}
+
+/* KPI */
+function kpiUpdate(){
+  const l=+document.getElementById('k-leads').value||0;
+  const m=+document.getElementById('k-meet').value||0;
+  const p=+document.getElementById('k-prop').value||0;
+  const c=+document.getElementById('k-close').value||0;
+  const t=+document.getElementById('k-ticket').value||55000;
+  document.getElementById('r-meet').textContent=l?Math.round(m/l*100)+'%':'0%';
+  document.getElementById('r-prop').textContent=m?Math.round(p/m*100)+'%':'0%';
+  document.getElementById('r-close').textContent=p?Math.round(c/p*100)+'%':'0%';
+  document.getElementById('k-comm').textContent=fmtRD(c*t*0.10);
+  document.getElementById('k-pipe').textContent=fmtRD(p*t);
+}
+</script>
+</body>
+</html>
